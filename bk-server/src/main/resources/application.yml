@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  files:
+    upload-dir: /uploadimg
+  profiles:
+    active: dev
+  redis:
+    host: ${bk.redis.host}
+    port: ${bk.redis.port}
+    password: ${bk.redis.password}
+    database: ${bk.redis.database}
+  wechat:
+    appid: ${bk.wechat.appid}
+    secret: ${bk.wechat.secret}
+  main:
+    allow-circular-references: true
+  datasource:
+    druid:
+      driver-class-name: ${bk.datasource.driver-class-name}
+      url: jdbc:mysql://${bk.datasource.host}:${bk.datasource.port}/${bk.datasource.database}?serverTimezone=Asia/Shanghai&useUnicode=true&characterEncoding=utf-8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true
+      username: ${bk.datasource.username}
+      password: ${bk.datasource.password}
+
+mybatis:
+  #Mapper configuration file
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.bk.entity
+  configuration:
+    #Enable camel hump naming
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      bk:
+        mapper: debug
+        service: info
+        controller: info
+
+bk:
+  jwt:
+    #Set the key to use when encrypting jwt signatures
+    admin-secret-key: itbuka
+    #Set the jwt expiration time
+    admin-ttl: 7200000
+    #Set the token name passed by the front-end
+    admin-token-name: token
+    user-secret-key: itbuka
+    user-ttl: 7200000
+    user-token-name: authentication
+  shop:
+    address: 黑龙江省哈尔滨市道里区中央大街一号
+  baidu:
+    ak: Kyz161vScsrYMLC4PHTfmWBRcQ88egeC

@@ -1,0 +1,16 @@
+bk:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    host: localhost
+    port: 3306
+    database: bk_to_class
+    username: root
+    password: root
+  redis:
+    host: localhost
+    port: 6399
+    password: 123456
+    database: 2
+  wechat:
+    appid: wxa6d04bdce9747a2c
+    secret: 6f28b1dbc35d5b8b19441061f27118b7

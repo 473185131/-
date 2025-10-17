@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bk.mapper.ReportMapper">
+    <select id="tunover" resultType="java.lang.Double">
+        SELECT SUM(amount) AS totalAmount
+        FROM orders
+        <where>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="begin != null">
+                AND order_time &gt;=#{begin}
+            </if>
+            <if test="end != null">
+                AND order_time &lt;= #{end}
+            </if>
+        </where>
+    </select>
+
+    <select id="countNewUsers" resultType="java.lang.Double">
+        SELECT COUNT(*) AS newUserCount
+        FROM user
+        WHERE create_time &gt;= #{beginTime} AND create_time &lt;= #{endTime}
+    </select>
+
+    <select id="countTotalUsers" resultType="java.lang.Double">
+        SELECT COUNT(*) AS totalUserCount
+        FROM user
+        WHERE create_time &lt;= #{endTime}
+    </select>
+
+    <select id="countOrders" resultType="java.lang.Double">
+        SELECT COUNT(*) AS orderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime}
+    </select>
+
+
+    <select id="countValidOrders" resultType="java.lang.Double">
+        SELECT COUNT(*) AS validOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime} AND status = #{status}
+    </select>
+
+
+    <select id="findTop10ProductsBySalesInRange" resultType="java.util.HashMap">
+        SELECT od.name, SUM(od.number) AS totalSales
+        FROM order_detail od
+                 JOIN orders o ON o.id = od.order_id
+        WHERE o.order_time &gt;= #{beginTime} AND o.order_time &lt;= #{endTime}
+        GROUP BY od.name
+        ORDER BY totalSales DESC
+            LIMIT 10
+    </select>
+
+
+
+</mapper>

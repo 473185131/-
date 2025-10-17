@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.bk.mapper.WorkSpaceMapper">
+    <!-- 查询今日新增用户数 -->
+    <select id="countNewUsers" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS newUserCount
+        FROM user
+        WHERE create_time &gt;= #{beginTime} AND create_time &lt;= #{endTime}
+    </select>
+
+    <!-- 查询今日订单数 -->
+    <select id="countOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS orderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime}
+    </select>
+
+    <!-- 查询今日有效订单数（已完成订单） -->
+    <select id="countValidOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS validOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime} AND status = #{status}
+    </select>
+
+    <!-- 查询今日营业额 -->
+    <select id="tunover" resultType="java.lang.Double">
+        SELECT SUM(amount) AS totalAmount
+        FROM orders
+        <where>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="beginTime != null">
+                AND order_time &gt;=#{beginTime}
+            </if>
+            <if test="endTime != null">
+                AND order_time &lt;= #{endTime}
+            </if>
+        </where>
+    </select>
+    <!-- 查询今日所有订单数 -->
+    <select id="countAllOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS allOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime}
+    </select>
+
+    <!-- 查询今日已取消订单数 -->
+    <select id="countCancelledOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS cancelledOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime} AND status = #{status}
+    </select>
+
+    <!-- 查询今日已完成订单数 -->
+    <select id="countCompletedOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS completedOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime} AND status = #{status}
+    </select>
+
+    <!-- 查询今日待派送订单数 -->
+    <select id="countDeliveredOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS deliveredOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime} AND status = #{status}
+    </select>
+
+    <!-- 查询今日待接单订单数 -->
+    <select id="countWaitingOrders" resultType="java.lang.Integer">
+        SELECT COUNT(*) AS waitingOrderCount
+        FROM orders
+        WHERE order_time &gt;= #{beginTime} AND order_time &lt;= #{endTime} AND status = #{status}
+    </select>
+
+</mapper>
